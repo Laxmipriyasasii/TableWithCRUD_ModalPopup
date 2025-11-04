@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="sample.css">
+  <link rel="stylesheet" href="form.css">
+  <script src="sample.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<body>
+
+  <table class="table-data" id="myTable">
+
+    <thead>
+      <tr>
+        <th colspan="4">
+          Customer Details
+        </th>
+
+        <th colspan="2">
+          <div class="wrapper" style="text-align: right;">
+            <div><input type="text" class="search" id="searchInput" onkeyup="filterTable()" placeholder="Search">
+            </div>
+            <div><button class="add_btn" onClick="add_customer()"><span class="material-symbols-outlined add-icon">add_circle</span></button></div>
+          </div>
+
+        </th>
+      </tr>
+
+      <tr>
+        <th>ID</th>
+        <th>
+          <div class="wrapper">
+          <div class="fname">First name</div>
+          <div class="f-btn"><button class="filter" onclick="sortTableByFirstName()">
+          <span class="material-symbols-outlined ">filter_list</span>
+        </button></div>
+        </div>
+        </th>
+        
+</th>
+        <th>
+          <div class="wrapper">
+          <div class="fname">Last name</div>
+          <div class="f-btn"><button class="filter" onclick="sortTableByLastName()">
+          <span class="material-symbols-outlined ">filter_list</span>
+        </button></div>
+        </div>
+        </th>
+        <th><div class="wrapper">
+          <div class="fname">Age</div>
+          <div class="f-btn"><button class="filter" onclick="sortTableByage()">
+          <span class="material-symbols-outlined ">filter_list</span>
+        </button></div>
+        </div></th>
+        <th class="hi">Full name</th>
+        <th colspan="1">Action</th>
+      </tr>
+    </thead>
+
+
+    <tbody id="customer-body">
+
+
+    </tbody>
+
+
+
+  </table>
+  <div id="mymodal" class="modal">
+    <div class="modal-content">
+      <button class="close" onclick="remove_modal()">&times;</button>
+      <div class="form-container">
+        <form id="myform" onsubmit="onFormSubmit(event)">
+        <div class="form">
+            
+            <div class="name-field">
+                <label for="name" class="label-form">First Name:</label>
+            <input type="text" id="fname" name="name" class="input-field" required placeholder="Enter your First name">
+            
+          </div>
+          
+
+          <div class="name-field"><label for="text" class="label-form">Last Name:</label><br>
+            <input type="text" id="lname" name="lname" class="input-field" required placeholder="Enter your Last Name" >
+           
+          </div>
+
+
+          <div class="name-field"> <label for="text" class="label-form">Your Age:</label>
+            <input type="text" id="age" name="age" class="input-field" required placeholder="Enter your Age" >
+         
+          </div>
+          <div class="name-field">
+            <button type="submit" class="button" id="submitBtn">Submit</button>
+          </div>
+        </div>
+        
+    </form>
+    </div>
+    </div>
+  </div>
+
+
+</body>
+
+</html>
